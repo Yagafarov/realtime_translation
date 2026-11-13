@@ -1,94 +1,165 @@
-# Gemini Live real vaqt tarjimon
+# 🎙️ Gemini Live Real Vaqt Tarjimon
 
-Mikrofondagi nutqni real vaqtda tanlangan tilga tarjima qilib, dinamikda ovozli ijro etadi.
+> Mikrofondagi jonli nutqni real vaqtda tanlangan xorijiy tilga tarjima qilib, dinamikda ovozli yangratadi va ikkinchi ekranga (proyektor/televizor) zamonaviy subtitr (caption) ko'rinishida chiqaradi.
 
-## O'rnatish (Python 3.11+)
+Google Gemini Multimodal Live API asosida ishlaydi.
 
-```
-py -3.10 -m venv venv
+---
+
+## ✨ Asosiy Imkoniyatlar
+
+- ⚡ **O'ta tezkor tarjima:** Real vaqt rejimida uzluksiz ovozli tarjima.
+- 🎛️ **Zamonaviy Admin Panel (Tkinter):**
+  - **Mute / Unmute:** Mikrofonni bir zumda o'chirish/yoqish (`Space` yoki `M` tugmasi bilan).
+  - **Live Preview:** Jonli tarjima matnini admin panelida kuzatish va bitta tugma bilan nusxalash.
+  - **Caption boshqaruvi:** Brauzerdagi subtitrlarni masofadan tozalash (`Clear`) va havolani nusxalash.
+  - **Seans Taymeri:** Sessiya qancha davom etayotganini aniq hisoblab borish (`⏱ 00:12:45`).
+  - **VU-Meter:** Mikrofon signali darajasini foizda ko'rib turish.
+- 📽️ **Jonli Subtitr Ekrani (Captions):**
+  - Yangi qator va so'zlarning silliq, estetik animatsiya bilan chiqishi.
+  - OBS / efir uchun shaffof va yashil fon (chroma) rejimlari.
+  - **Anti-Sleep (Wake Lock):** 5 daqiqalik sukutda ekran o'chib qolmasligi va miltillamasligi uchun Screen Wake Lock himoyasi.
+- 🔄 **Uzluksiz Seans Yangilanishi:** Gemini API Live ulanishi 5 daqiqada tugaganda ham 0 kechikish bilan, statusni miltillatmasdan darhol uzluksiz qayta ulanadi.
+- 🛡️ **Aks-sado Himoyasi (Echo Gate):** Dinamikdan chiqqan ovoz qayta mikrofonga tushib takrorlanishining oldini oladi.
+
+---
+
+## 🚀 O'rnatish
+
+Tizim talabi: **Python 3.10 yoki 3.11+**
+
+```bash
+# 1. Virtual muhit yaratish va faollashtirish
 python -m venv venv
+
+# Windows:
 venv\Scripts\activate
+
+# Linux / macOS:
+source venv/bin/activate
+
+# 2. Kutubxonalarni o'rnatish
 pip install -r requirements.txt
 ```
 
-Loyiha papkasida `.env` fayl yarating (`.env.example` dan nusxa oling):
+### API Kalitni sozlash
 
+Loyiha papkasida `.env` fayl yarating (yoki `.env.example` nusxasini oling):
+
+```env
+GEMINI_API_KEY=sizning_gemini_api_kalitingiz
 ```
-GEMINI_API_KEY=kalitingiz
-```
+*(Kalitni bevosita dastur ichida, admin panelidan ham kiritish mumkin).*
 
+---
 
-## GUI (tavsiya etiladi)
+## 🖥️ Admin Panel (GUI)
 
-```
+Tavsiya etilgan ishga tushirish usuli:
+
+```bash
 python gui.py
 ```
 
-Minimalistik oyna: til tanlash, bitta tugma bilan boshlash/to'xtatish, mikrofon darajasi va holat
-ko'rsatkichi. Qurilmalar, quloqchin rejimi va API kalit "Sozlamalar" ichida.
-Kalit `GEMINI_API_KEY` dan avtomatik olinadi, diskka saqlanmaydi.
+### Admin Panel imkoniyatlari:
 
-## Caption ekrani (konferensiya uchun)
-
-Tarjima matni ikkinchi ekranda (proyektor/televizor) katta, zamonaviy shriftda ko'rsatiladi.
-
-1. Ikkinchi ekranni ulang: `Win + P` -> **Kengaytirish (Extend)**.
-2. `python gui.py` -> **Sozlamalar** -> "Caption ekrani (brauzerda)" ni belgilang -> **Boshlash**.
-3. "Caption ekranini ochish" havolasini bosing (yoki `http://localhost:8765` ni oching).
-4. Brauzer oynasini ikkinchi ekranga olib o'ting va `F11` (yoki ⛶) bilan to'liq ekran qiling.
-
-Buyruq qatoridan: `python main.py --lang ru --captions`
-
-Tinglovchilar telefonidan ko'rishi uchun: `--captions-lan` (GUI'da "Tarmoqdagi qurilmalar ham ko'rsin").
-Dastur chiqargan `http://<IP>:8765` manzilini oching; qurilmalar bir Wi-Fi tarmog'ida bo'lishi kerak.
-Windows xavfsizlik devori so'rasa, "Ruxsat berish" ni tanlang.
-
-Sahifadagi tugmalar (sichqoncha harakatsiz bo'lsa yashirinadi): `A-` / `A+` shrift (yoki `-` / `+`),
-`Mavzu` / `T` (qorong'i, och, yashil fon, shaffof), `C` tozalash, `F` to'liq ekran.
-Yashil fon (chroma) va shaffof mavzu OBS/efir uchun mo'ljallangan.
-
-Eslatma: matn modelning o'zidan olinadi. Agar model matn bermasa, tarjima oddiy ovozli rejimda
-davom etadi va caption sahifasida shu haqda xabar chiqadi.
-
-## Buyruq qatori
-
-
-| Buyruq | Vazifasi |
+| Vazifa | Amali / Tugmasi |
 |---|---|
-| `python main.py` | inglizchaga tarjima (dinamik: aks-sado himoyasi yoqilgan) |
-| `python main.py --lang ru` | boshqa til (ru, tr, de, ...) |
-| `python main.py --headphones` | quloqchin bilan: to'xtovsiz gapirish mumkin |
-| `python main.py --list-devices` | audio qurilmalar indekslari |
-| `python main.py --input-device 1 --output-device 3` | qurilmani tanlash |
-| `python main.py --debug` | server xabarlari va ovoz balandligini ko'rsatadi |
+| **Boshlash / To'xtatish** | `▶ Boshlash` / `⏹ To'xtatish` tugmasi |
+| **Mikrofonni o'chirish** | `🎤 Mikrofon: Ochiq` -> `🔇 Mikrofon: O'CHIQLIK` yoki **`Space`** / **`M`** |
+| **Subtitrlarni tozalash** | `🗑 Tozalash` tugmasi (ikkinchi ekrandagi matnni darhol o'chiradi) |
+| **Matnni nusxalash** | `📋 Nusxalash` (jonli yig'ilgan tarjima matnini buferga oladi) |
+| **API kalitni ko'rish** | `Ko'rsatish / Yashirish` havolasi |
 
-To'xtatish: `Ctrl+C`.
+---
 
-## Aks-sado himoyasi
+## 📽️ Subtitr (Caption) Ekrani — Katta Ekranlar Uchun
 
-Dinamikdan chiqqan tarjima mikrofonga qaytib kirsa, model uni qayta tarjima qiladi (takrorlanish).
-Himoya yoqilgan rejimda tarjima ovozi chiqayotgan paytda mikrofon o'rniga sukunat yuboriladi.
-Faqat haqiqiy ovoz hisobga olinadi (`--voice-threshold`, default 400), shuning uchun model
-sukunat kadrlari yuborsa ham mikrofon bloklanib qolmaydi.
-Eng yaxshi yechim: quloqchin + `--headphones`.
+Konferensiyalar, darslar, taqdimotlar yoki OBS jonli efirlari uchun tarjima matnini proyektor yoki ikkinchi ekranga chiqarish:
 
-## Muammolar
+1. **Ikkinchi ekranni ulang:** `Win + P` -> **Kengaytirish (Extend)**.
+2. `python gui.py` ni oching -> **"Caption ekrani"** belgilanganligini tekshiring -> **Boshlash** ni bosing.
+3. **`🌐 Ochish`** tugmasi orqali brauzerda subtitr oynasini oching (yoki `http://localhost:8765`).
+4. Oynani ikkinchi ekranga suring va **`F11`** (yoki `⛶`) bilan to'liq ekran qiling.
 
-- **Jim bo'lib qoldi:** `--debug` bilan ishga tushiring. `audio: ... rms=...` qatorlari chiqsa, server
-  javob bermoqda (dinamik/qurilmani tekshiring). Hech narsa chiqmasa, server javob bermayapti.
-- **Takrorlanish:** quloqchin taqing yoki `--mute-tail 0.8` ni sinang.
-- **Tarjima o'tkazib yuborilyapti:** tarjima ovozi eshitilayotganda gapirmang yoki quloqchin bilan `--headphones` ishlating.
-- **Aloqa uzilsa:** dastur 5 martagacha avtomatik qayta ulanadi.
+### Boshqa qurilmalar (Wi-Fi orqali):
+Tinglovchilar o'z telefonlarida ko'rishi uchun admin panelida **"Wi-Fi / LAN"** katakchasini belgilang. Dastur chiqaradigan `http://<LOKAL_IP>:8765` manzilini ularga bering (qurilmalar bir xil Wi-Fi tarmog'ida bo'lishi kerak).
 
-## Tuzilishi
+### Subtitr sahifasidagi tugmalar:
+- **`A-` / `A+`** (yoki `-` / `+`): Shrift hajmini o'zgartirish.
+- **`Mavzu`** (yoki `T`): Qorong'i, och, yashil fon (chroma) va shaffof mavzular.
+- **`Tozalash`** (yoki `C`): Matnlarni tozalash.
+- **`To'liq ekran`** (yoki `F`): To'liq ekranga o'tish / chiqish.
+
+---
+
+## ⌨️ Buyruq Qatori (CLI)
+
+Grafik interfeyssiz, to'g'ridan-to'g'ri terminal orqali ishlatish:
+
+```bash
+# Standart: ingliz tiliga tarjima (dinamik orqali)
+python main.py
+
+# Boshqa tilga tarjima (masalan: rus tili)
+python main.py --lang ru
+
+# Quloqchin bilan (aks-sado himoyasi o'chadi, uzluksiz gapirish mumkin)
+python main.py --headphones
+
+# Subtitr ekrani bilan birga ishga tushirish
+python main.py --lang en --captions
+
+# Tarmoqdagi (Wi-Fi) boshqa qurilmalar ko'rishi uchun
+python main.py --captions --captions-lan
+
+# Audio qurilmalar ro'yxatini ko'rish
+python main.py --list-devices
+
+# Muayyan audio qurilmalarni tanlash
+python main.py --input-device 1 --output-device 3
+
+# Nosozliklarni qidirish (debug)
+python main.py --debug
+```
+
+---
+
+## 🎧 Aks-sado Himoyasi (Echo Gate)
+
+- Agar tarjima ovozi dinamikda yangrasa, u qayta mikrofonga kirishi va model o'z ovozini qayta tarjima qilishi (cheksiz takrorlanish) mumkin.
+- Standart rejimda dastur dinamikdan ovoz chiqayotgan paytda mikrofon oqimiga avtomatik ravishda sukunat kiritadi.
+- **Eng yaxshi tajriba:** Spiker yoki foydalanuvchi quloqchin taqib, **"Quloqchin"** (`--headphones`) rejimini yoqsa, to'xtovsiz va erkin gapirish mumkin.
+
+---
+
+## 📁 Loyiha Tuzilishi
 
 ```
-main.py                 buyruq qatori kirish nuqtasi
-gui.py                  grafik interfeys (tkinter)
-translator/config.py    sozlamalar, argumentlar
-translator/audio.py     mikrofon va dinamik (PyAudio)
-translator/echo.py      ovoz balandligi va aks-sado himoyasi
-translator/session.py   Gemini Live sessiyasi, qayta ulanish
-translator/captions.py caption serveri (HTTP + WebSocket)
-translator/web/captions.html  caption sahifasi
+├── gui.py                  # Zamonaviy Admin Panel (Tkinter grafik interfeysi)
+├── main.py                 # Konsol (CLI) kirish nuqtasi
+├── requirements.txt        # Kerakli Python kutubxonalari ro'yxati
+├── .env.example            # Sozlamalar va API kalit namunasi
+├── .gitignore              # Git uchun e'tiborga olinmaydigan fayllar
+└── translator/
+    ├── audio.py            # Mikrofon va dinamik boshqaruvi (PyAudio)
+    ├── echo.py             # Aks-sado himoyasi (Echo Gate & RMS)
+    ├── session.py          # Gemini Live seansi va uzluksiz qayta ulanish
+    ├── captions.py         # Subtitr serveri (HTTP + WebSocket)
+    ├── config.py           # Dastur sozlamalari va argumentlar
+    ├── env.py              # .env faylini xavfsiz o'quvchi
+    └── web/
+        └── captions.html   # Subtitrlar uchun chiroyli veb-sahifa (Wake Lock, animatsiyalar)
 ```
+
+---
+
+## ❓ Ko'p Uchraydigan Savollar
+
+1. **Model ovozi eshitilmayapti:**
+   - Dinamik tanlovingiz to'g'riligini sozlamalardan tekshiring.
+   - `--debug` parametri orqali serverdan audio paketlar kelayotganini ko'ring.
+2. **Ekran o'chib qolyapti:**
+   - Brauzerda subtitr oynasini ochiq qoldiring. Saytga o'rnatilgan **Screen Wake Lock** Windows-ning ekranni o'chirib qo'yishiga yo'l qo'ymaydi.
+3. **Takrorlanish kuzatilsa:**
+   - Dinamik ovozini biroz pasaytiring yoki quloqchin rejimiga o'ting.
