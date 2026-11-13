@@ -1,0 +1,57 @@
+# Maxfiy ma'lumotlar va API kalitlar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python kesh va baytkod fayllari
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual muhitlar (Virtual Environments)
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE va muharrir sozlamalari
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# Operatsion tizim (OS) fayllari
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Loglar va vaqtinchalik audio/ma'lumotlar
+*.log
+*.tmp
+logs/
+temp/
+*.wav
+*.pcm
+
+# Sinov va test hisobotlari
+.coverage
+htmlcov/
+.pytest_cache/
