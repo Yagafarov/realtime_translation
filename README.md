@@ -1,10 +1,14 @@
-# 🎙️ Gemini Live Real Vaqt Tarjimon
+# 🎙️ SamDU Live Real Vaqt Tarjimon
 
 > Mikrofondagi jonli nutqni real vaqtda tanlangan xorijiy tilga tarjima qilib, dinamikda ovozli yangratadi va ikkinchi ekranga (proyektor/televizor) zamonaviy subtitr (caption) ko'rinishida chiqaradi.
 
-Google Gemini Multimodal Live API asosida ishlaydi.
 
 ---
+![SamDU Live Real Vaqt Tarjimon](./banner.png)
+
+### Yuklab olish
+
+[GitHub Releases](https://github.com/Yagafarov/realtime_translation/releases/)
 
 ## ✨ Asosiy Imkoniyatlar
 
@@ -19,7 +23,7 @@ Google Gemini Multimodal Live API asosida ishlaydi.
   - Yangi qator va so'zlarning silliq, estetik animatsiya bilan chiqishi.
   - OBS / efir uchun shaffof va yashil fon (chroma) rejimlari.
   - **Anti-Sleep (Wake Lock):** 5 daqiqalik sukutda ekran o'chib qolmasligi va miltillamasligi uchun Screen Wake Lock himoyasi.
-- 🔄 **Uzluksiz Seans Yangilanishi:** Gemini API Live ulanishi 5 daqiqada tugaganda ham 0 kechikish bilan, statusni miltillatmasdan darhol uzluksiz qayta ulanadi.
+- 🔄 **Uzluksiz Seans Yangilanishi:**  API Live ulanishi 5 daqiqada tugaganda ham 0 kechikish bilan, statusni miltillatmasdan darhol uzluksiz qayta ulanadi.
 - 🛡️ **Aks-sado Himoyasi (Echo Gate):** Dinamikdan chiqqan ovoz qayta mikrofonga tushib takrorlanishining oldini oladi.
 
 ---
@@ -47,7 +51,7 @@ pip install -r requirements.txt
 Loyiha papkasida `.env` fayl yarating (yoki `.env.example` nusxasini oling):
 
 ```env
-GEMINI_API_KEY=sizning_gemini_api_kalitingiz
+API_KEY=sizning_api_kalitingiz
 ```
 *(Kalitni bevosita dastur ichida, admin panelidan ham kiritish mumkin).*
 
@@ -144,7 +148,7 @@ python main.py --debug
 └── translator/
     ├── audio.py            # Mikrofon va dinamik boshqaruvi (PyAudio)
     ├── echo.py             # Aks-sado himoyasi (Echo Gate & RMS)
-    ├── session.py          # Gemini Live seansi va uzluksiz qayta ulanish
+    ├── session.py          # SamDU Live seansi va uzluksiz qayta ulanish
     ├── captions.py         # Subtitr serveri (HTTP + WebSocket)
     ├── config.py           # Dastur sozlamalari va argumentlar
     ├── env.py              # .env faylini xavfsiz o'quvchi
@@ -163,3 +167,7 @@ python main.py --debug
    - Brauzerda subtitr oynasini ochiq qoldiring. Saytga o'rnatilgan **Screen Wake Lock** Windows-ning ekranni o'chirib qo'yishiga yo'l qo'ymaydi.
 3. **Takrorlanish kuzatilsa:**
    - Dinamik ovozini biroz pasaytiring yoki quloqchin rejimiga o'ting.
+
+
+
+
