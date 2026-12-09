@@ -15,6 +15,7 @@ Xususiyatlar:
 import asyncio
 import logging
 import os
+import sys
 import queue
 import re
 import threading
@@ -56,7 +57,10 @@ LANGUAGES = [
 ]
 AUTO_DEVICE = "Avtomatik"
 
-
+def get_icon_path(filename):
+    if hasattr(sys, '_MEIPASS'):
+        return os.path.join(sys._MEIPASS, filename)
+    return os.path.join(os.path.abspath("."), filename)
 # ---------------------------------------------------------------- orqa fon ishi
 class QueueLogHandler(logging.Handler):
     """Ogohlantirish va xatolarni GUI navbatiga yuboradi."""
@@ -162,6 +166,7 @@ class App(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title("SAMSU Live — Admin Panel")
+        self.iconbitmap(get_icon_path("icon.ico"))
         self.configure(bg=BG)
         self.resizable(True, True)
         self.minsize(480, 620)
@@ -560,7 +565,7 @@ class App(tk.Tk):
         key = self.key_var.get().strip()
         if not key:
             self._set_status(ERR, "API kalit kerak",
-                             "Iltimos, pastda GEMINI_API_KEY kiriting.")
+                             "Iltimos, pastda API_KEY kiriting.")
             self.key_entry.focus_set()
             return
 
